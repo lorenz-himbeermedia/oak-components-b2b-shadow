@@ -139,6 +139,28 @@
       assign unavailable_form_added = false
       assign render_size_chart_modal = false
       assign product_id = section.id | append: '_' | append: product.id
+
+      # Der Versandkosten-Hinweis steht als Custom-Liquid-Block im Template (Link „zzgl. Versandkosten“ mit Dialog).
+      # Mit sichtbarem Preis gibt ihn der Preis-Block direkt unter den Preisen aus, sein eigener Block bleibt dann leer.
+      # Gemerkt wird die Position in section.blocks, die Schleife unten zählt genauso.
+      assign shipping_note_block = nil
+      assign shipping_note_index = 0
+      assign has_price_block = false
+      for shipping_note_candidate in section.blocks
+        if shipping_note_candidate.type == 'price'
+          assign has_price_block = true
+        elsif shipping_note_index == 0 and shipping_note_candidate.type == 'liquid'
+          if shipping_note_candidate.settings.custom-liquid contains 'oak-versand-link'
+            assign shipping_note_block = shipping_note_candidate
+            assign shipping_note_index = forloop.index
+          endif
+        endif
+      endfor
+
+      unless has_price_block
+        assign shipping_note_block = nil
+        assign shipping_note_index = 0
+      endunless
     -%}
 
     {%- if breadcrumbs_enabled -%}
@@ -267,6 +289,12 @@
 
           {%- when 'price' -%}
             {%- render 'product-price', product: product, id: product_id -%}
+
+            {%- if shipping_note_block != nil and b2b_can_see_prices == 'true' -%}
+              <div class="product-form--shipping-note">
+                {{- shipping_note_block.settings.custom-liquid -}}
+              </div>
+            {%- endif -%}
 
           {%- when 'low-stock' -%}
             {%-
@@ -413,7 +441,14 @@
                 assign is_payment_icons_block = true
               endif
 
-              if b2b_can_see_prices == 'true' or is_payment_icons_block == false
+              comment
+                "Den Versandkosten-Hinweis zeigt der Preis-Block. Ohne Preis entfällt er, nur im Theme-Editor bleibt er hier sichtbar."
+              endcomment
+              if forloop.index == shipping_note_index
+                if b2b_can_see_prices != 'true' and request.design_mode
+                  echo block.settings.custom-liquid
+                endif
+              elsif b2b_can_see_prices == 'true' or is_payment_icons_block == false
                 echo block.settings.custom-liquid
               endif
             -%}
@@ -643,6 +678,21 @@
         }
       }
     }
+  }
+
+  /* Versandkosten-Hinweis als eigene Zeile unter den Preisen, Schrift wie der Steuerhinweis „zzgl. MwSt.“.
+     Die Maße gelten nur für den Link, der Dialog daneben behält die Schrift des Formulars */
+  .product-form--shipping-note {
+    margin-block-start: 2px;
+  }
+
+  /* Die Button-Farbe des Themes ([data-text-color] button:not(…)) ist spezifischer und färbt den Link sonst #212121 */
+  .product-form[data-text-color] .product-form--shipping-note button.oak-versand-link {
+    font-family: var(--font--paragraph--family);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 21px;
+    color: var(--color--body--light);
   }
 
   .product-size-chart--modal {
