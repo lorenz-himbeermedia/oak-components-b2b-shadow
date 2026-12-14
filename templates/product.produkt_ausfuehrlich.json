@@ -220,6 +220,7 @@
           "type": "media",
           "settings": {
             "type": "image",
+            "image": "{{ product.metafields.custom.overlapping_media_1.value }}",
             "video-url": ""
           }
         },
@@ -227,6 +228,7 @@
           "type": "media",
           "settings": {
             "type": "image",
+            "image": "{{ product.metafields.custom.overlapping_media_2.value }}",
             "video-url": ""
           }
         }
