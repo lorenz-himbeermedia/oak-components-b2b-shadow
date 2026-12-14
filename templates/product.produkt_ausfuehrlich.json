@@ -581,6 +581,7 @@
         "image_CNnaYt": {
           "type": "image",
           "settings": {
+            "image": "{{ product.metafields.custom.bundle_gridbild1.value }}",
             "title": "",
             "button-text": "",
             "button-link": "",
@@ -596,6 +597,7 @@
         "image_x7fRVm": {
           "type": "image",
           "settings": {
+            "image": "{{ product.metafields.custom.bundle_gridbild2.value }}",
             "title": "",
             "button-text": "",
             "button-link": "",
@@ -611,51 +613,7 @@
         "image_WgMQpj": {
           "type": "image",
           "settings": {
-            "title": "",
-            "button-text": "",
-            "button-link": "",
-            "x-blocks": "1",
-            "y-blocks": "1",
-            "text-width": 400,
-            "text-horizontal-alignment": "center",
-            "text-vertical-alignment": "center",
-            "mobile-text-horizontal-alignment": "center",
-            "mobile-text-vertical-alignment": "center"
-          }
-        },
-        "image_GtLtNf": {
-          "type": "image",
-          "settings": {
-            "title": "",
-            "button-text": "",
-            "button-link": "",
-            "x-blocks": "1",
-            "y-blocks": "1",
-            "text-width": 400,
-            "text-horizontal-alignment": "center",
-            "text-vertical-alignment": "center",
-            "mobile-text-horizontal-alignment": "center",
-            "mobile-text-vertical-alignment": "center"
-          }
-        },
-        "image_trBD3B": {
-          "type": "image",
-          "settings": {
-            "title": "",
-            "button-text": "",
-            "button-link": "",
-            "x-blocks": "1",
-            "y-blocks": "1",
-            "text-width": 400,
-            "text-horizontal-alignment": "center",
-            "text-vertical-alignment": "center",
-            "mobile-text-horizontal-alignment": "center",
-            "mobile-text-vertical-alignment": "center"
-          }
-        },
-        "image_pdPXWt": {
-          "type": "image",
-          "settings": {
+            "image": "{{ product.metafields.custom.bundle_gridbild3.value }}",
             "title": "",
             "button-text": "",
             "button-link": "",
@@ -672,10 +630,7 @@
       "block_order": [
         "image_CNnaYt",
         "image_x7fRVm",
-        "image_WgMQpj",
-        "image_GtLtNf",
-        "image_trBD3B",
-        "image_pdPXWt"
+        "image_WgMQpj"
       ],
       "custom_css": [],
       "name": "Bilder Grid",
