@@ -51,11 +51,8 @@
           "label": "Bezeichnung Netto UVP"
         },
         "b2b_price_tax_note": {
-          "label": "Steuerhinweis neben dem Händlerpreis"
-        },
-        "b2b_net_uvp_tax_rate": {
-          "label": "Steuersatz für die Netto UVP (%)",
-          "info": "Netto UVP = Vergleichspreis der Variante ÷ (1 + Steuersatz/100), auf Cent gerundet. Ein Markt kann den Satz mit dem Markt-Metafeld custom.mwst_satz überschreiben, 0 = Vergleichspreis ist schon netto und der Steuerhinweis entfällt."
+          "label": "Steuerhinweis neben dem Händlerpreis",
+          "info": "Entfällt im Markt mit dem Markt-Metafeld custom.mwst_satz = 0, z. B. USA."
         },
         "b2b_net_uvp_hidden_countries": {
           "label": "Länder ohne Netto UVP",
