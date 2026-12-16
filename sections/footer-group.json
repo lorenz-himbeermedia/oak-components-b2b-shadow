@@ -54,7 +54,7 @@
             "about-title": "Zahlung & Versand",
             "text": "<p><strong>Zahlung</strong><br/>Rechnung</p><p><strong>Versand</strong></p>",
             "icon-1": "shopify://shop_images/footer-dhl.png",
-            "icon-2": "shopify://shop_images/footer-ups.png",
+            "icon-2": "shopify://shop_images/footer-fedex.png",
             "icon-height": 30
           }
         }

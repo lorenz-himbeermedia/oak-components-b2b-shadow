@@ -139,8 +139,8 @@
         "collapsible_row_kfpdQn": {
           "type": "collapsible-row",
           "settings": {
-            "heading": "Fertigung & Material",
-            "description": "",
+            "heading": "Produktdetails",
+            "description": "<p>{{ product.metafields.custom.produktdetails | metafield_tag }}</p>",
             "page-content": "",
             "default-open": false,
             "space_before": "auto",
@@ -149,6 +149,7 @@
         },
         "collapsible_row_JpCGim": {
           "type": "collapsible-row",
+          "disabled": true,
           "settings": {
             "heading": "Montage",
             "description": "",
