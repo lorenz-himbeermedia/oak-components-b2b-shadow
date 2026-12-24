@@ -377,5 +377,15 @@
       "product_title": "Product title",
       "vendor": "Vendor"
     }
+  },
+  "shopify": {
+    "checkout": {
+      "order_summary": {
+        "estimated_taxes_label_short": "VAT",
+        "estimated_tax_label": "VAT",
+        "information_estimated_taxes_label": "VAT",
+        "estimated_taxes_label": "VAT"
+      }
+    }
   }
 }
