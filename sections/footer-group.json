@@ -52,7 +52,7 @@
           "type": "about",
           "settings": {
             "about-title": "Zahlung & Versand",
-            "text": "<p><strong>Zahlung</strong><br/>Rechnung</p><p><strong>Versand</strong></p>",
+            "text": "<p><strong>Zahlung</strong><br/>Rechnung per Überweisung<br/>Kreditkarte, Apple Pay, Google Pay über Zahlungslink<br/><br/></p><p><strong>Versand</strong></p>",
             "icon-1": "shopify://shop_images/footer-dhl.png",
             "icon-2": "shopify://shop_images/footer-fedex.png",
             "icon-height": 30

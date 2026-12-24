@@ -385,6 +385,12 @@
         "information_estimated_taxes_label": "MwSt.",
         "estimated_tax_label": "MwSt.",
         "estimated_taxes_label_short": "MwSt."
+      },
+      "payment_gateway": {
+        "deferred_payment_label": "Zahlung nach Erhalt der Rechnung per Überweisung oder Wise (Kreditkarte, Apple Pay, Google Pay)."
+      },
+      "thank_you": {
+        "choose_payment_method_later": "Zahlung nach Erhalt der Rechnung per Überweisung oder Wise (Kreditkarte, Apple Pay, Google Pay)."
       }
     }
   }
