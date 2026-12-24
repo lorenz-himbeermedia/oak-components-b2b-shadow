@@ -385,6 +385,12 @@
         "estimated_tax_label": "VAT",
         "information_estimated_taxes_label": "VAT",
         "estimated_taxes_label": "VAT"
+      },
+      "payment_gateway": {
+        "deferred_payment_label": "Pay by bank transfer or Wise (credit card, Apple Pay, Google Pay) after receiving your invoice"
+      },
+      "thank_you": {
+        "choose_payment_method_later": "Pay by bank transfer or Wise (credit card, Apple Pay, Google Pay) after receiving your invoice"
       }
     }
   }
