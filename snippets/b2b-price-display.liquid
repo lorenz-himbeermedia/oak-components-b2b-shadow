@@ -6,12 +6,12 @@
 
   Zwei Teile, beide vom Preis-Snippet aufgerufen:
   - `part: 'data'` gibt das JSON mit der Netto UVP je Variante aus (Varianten-ID → Betrag formatiert und in Cent).
+    Die Netto UVP ist der Vergleichspreis der Variante, die Preise sind in Shopify netto gepflegt.
     Im Land aus `settings.b2b_net_uvp_hidden_countries` bleibt es leer.
   - `part: 'controller'` rendert das Custom Element mit Daten und Vorlage. Es muss direkt hinter dem Preis-Element stehen,
     die Daten trägt es selbst, weil die App das Preis-Element samt Attributen austauscht.
 
-  Steuersatz: Das Markt-Metafeld `custom.mwst_satz` geht vor der Theme-Einstellung `b2b_net_uvp_tax_rate`.
-  Bei 0 (z. B. USA, dort ist der Vergleichspreis schon netto) wird nicht umgerechnet und der Steuerhinweis entfällt.
+  Steuerhinweis: Er entfällt im Markt mit dem Markt-Metafeld `custom.mwst_satz` = 0 (z. B. USA).
 
   @param {string} part - `data` oder `controller`.
   @param {product} [product] - Produkt mit den Varianten. Pflicht bei `part: 'data'`.
@@ -27,17 +27,8 @@
   {%- render 'b2b-price-display', part: 'controller', net_uvp_json: b2b_net_uvp_json, variant_id: current_variant.id, event_id: id -%}
 {%- enddoc -%}
 
-{%- liquid
-  assign tax_rate = settings.b2b_net_uvp_tax_rate | default: 19
-  assign market_tax_rate = localization.market.metafields.custom.mwst_satz.value
-  unless market_tax_rate == nil
-    assign tax_rate = market_tax_rate
-  endunless
--%}
-
 {%- if part == 'data' -%}
   {%- liquid
-    assign tax_divisor = tax_rate | plus: 100.0
     assign country_code = localization.country.iso_code | upcase
 
     assign net_uvp_hidden = false
@@ -61,8 +52,8 @@
     unless net_uvp_hidden
       for net_uvp_variant in net_uvp_variants
         if net_uvp_variant.compare_at_price > 0
-          # Netto UVP auf ganze Cent gerundet: 14900 × 100 ÷ 119 = 12521, bei Steuersatz 0 bleibt der Vergleichspreis
-          assign net_uvp_cents = net_uvp_variant.compare_at_price | times: 100 | divided_by: tax_divisor | round
+          # Der Vergleichspreis ist schon netto und wird unverändert übernommen
+          assign net_uvp_cents = net_uvp_variant.compare_at_price
           assign net_uvp_formatted_json = net_uvp_cents | money | json
 
           echo separator
@@ -76,6 +67,10 @@
     echo '}'
   -%}
 {%- elsif part == 'controller' -%}
+  {%- liquid
+    # Markt-Metafeld custom.mwst_satz = 0 (z. B. USA): kein Steuerhinweis
+    assign market_tax_rate = localization.market.metafields.custom.mwst_satz.value
+  -%}
   <b2b-price-display-element
     hidden
     data-context="{{ context | default: 'product' }}"
@@ -92,7 +87,7 @@
           <span class="b2b-price-display--label">
             {{- settings.b2b_price_label_hek | escape -}}
           </span>
-          {%- unless settings.b2b_price_tax_note == blank or tax_rate == 0 -%}
+          {%- unless settings.b2b_price_tax_note == blank or market_tax_rate == 0 -%}
             <span class="b2b-price-display--tax-note">
               {{- settings.b2b_price_tax_note | escape -}}
             </span>

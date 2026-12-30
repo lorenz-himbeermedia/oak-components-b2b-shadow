@@ -1104,14 +1104,8 @@
         "type": "text",
         "id": "b2b_price_tax_note",
         "label": "t:settings_schema.b2b_price_lock.settings.b2b_price_tax_note.label",
+        "info": "t:settings_schema.b2b_price_lock.settings.b2b_price_tax_note.info",
         "default": "zzgl. MwSt."
-      },
-      {
-        "type": "number",
-        "id": "b2b_net_uvp_tax_rate",
-        "label": "t:settings_schema.b2b_price_lock.settings.b2b_net_uvp_tax_rate.label",
-        "info": "t:settings_schema.b2b_price_lock.settings.b2b_net_uvp_tax_rate.info",
-        "default": 19
       },
       {
         "type": "text",
